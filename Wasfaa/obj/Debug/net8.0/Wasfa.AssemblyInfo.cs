@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Wasfa")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+59d2657142576545747c0e07f2573a1c1b47911b")]
 [assembly: System.Reflection.AssemblyProductAttribute("Wasfa")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Wasfa")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
