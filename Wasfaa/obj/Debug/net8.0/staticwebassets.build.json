@@ -1,0 +1,331 @@
+{
+  "Version": 1,
+  "Hash": "DoF6uRDd2rSQ8x6jYt6+FX3WSdR4U23QOyoKuaVGeYM=",
+  "Source": "Wasfa",
+  "BasePath": "_content/Wasfa",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [
+    {
+      "Name": "Wasfa\\wwwroot",
+      "Source": "Wasfa",
+      "ContentRoot": "C:\\Users\\mosta\\source\\repos\\Wasfa\\Wasfaa\\wwwroot\\",
+      "BasePath": "_content/Wasfa",
+      "Pattern": "**"
+    }
+  ],
+  "Assets": [
+    {
+      "Identity": "C:\\Users\\mosta\\source\\repos\\Wasfa\\Wasfaa\\wwwroot\\uploads\\2ac0641e-a787-444d-b8c9-a1500bc48708.png",
+      "SourceId": "Wasfa",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\mosta\\source\\repos\\Wasfa\\Wasfaa\\wwwroot\\",
+      "BasePath": "_content/Wasfa",
+      "RelativePath": "uploads/2ac0641e-a787-444d-b8c9-a1500bc48708#[.{fingerprint}]?.png",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "4n0mjlrjbw",
+      "Integrity": "wINGBLm9Zu4Yx7xBvXMijNuLzCxSmGEIYMSgpsA/ILg=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\uploads\\2ac0641e-a787-444d-b8c9-a1500bc48708.png"
+    },
+    {
+      "Identity": "C:\\Users\\mosta\\source\\repos\\Wasfa\\Wasfaa\\wwwroot\\uploads\\5c5ec438-6231-4482-8351-058817bee1ac.jpg",
+      "SourceId": "Wasfa",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\mosta\\source\\repos\\Wasfa\\Wasfaa\\wwwroot\\",
+      "BasePath": "_content/Wasfa",
+      "RelativePath": "uploads/5c5ec438-6231-4482-8351-058817bee1ac#[.{fingerprint}]?.jpg",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "7qmxxrtp84",
+      "Integrity": "sfEJOfPungLD7rmeBkuyib2DO/6hhxLPcB3YAw+L5FY=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\uploads\\5c5ec438-6231-4482-8351-058817bee1ac.jpg"
+    },
+    {
+      "Identity": "C:\\Users\\mosta\\source\\repos\\Wasfa\\Wasfaa\\wwwroot\\uploads\\e4585f67-f5d7-41f2-a003-6913d1f509fb.jpg",
+      "SourceId": "Wasfa",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\mosta\\source\\repos\\Wasfa\\Wasfaa\\wwwroot\\",
+      "BasePath": "_content/Wasfa",
+      "RelativePath": "uploads/e4585f67-f5d7-41f2-a003-6913d1f509fb#[.{fingerprint}]?.jpg",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "7qmxxrtp84",
+      "Integrity": "sfEJOfPungLD7rmeBkuyib2DO/6hhxLPcB3YAw+L5FY=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\uploads\\e4585f67-f5d7-41f2-a003-6913d1f509fb.jpg"
+    }
+  ],
+  "Endpoints": [
+    {
+      "Route": "uploads/2ac0641e-a787-444d-b8c9-a1500bc48708.4n0mjlrjbw.png",
+      "AssetFile": "C:\\Users\\mosta\\source\\repos\\Wasfa\\Wasfaa\\wwwroot\\uploads\\2ac0641e-a787-444d-b8c9-a1500bc48708.png",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "876726"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/png"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"wINGBLm9Zu4Yx7xBvXMijNuLzCxSmGEIYMSgpsA/ILg=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Thu, 02 Oct 2025 13:08:36 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "4n0mjlrjbw"
+        },
+        {
+          "Name": "label",
+          "Value": "uploads/2ac0641e-a787-444d-b8c9-a1500bc48708.png"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-wINGBLm9Zu4Yx7xBvXMijNuLzCxSmGEIYMSgpsA/ILg="
+        }
+      ]
+    },
+    {
+      "Route": "uploads/2ac0641e-a787-444d-b8c9-a1500bc48708.png",
+      "AssetFile": "C:\\Users\\mosta\\source\\repos\\Wasfa\\Wasfaa\\wwwroot\\uploads\\2ac0641e-a787-444d-b8c9-a1500bc48708.png",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "876726"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/png"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"wINGBLm9Zu4Yx7xBvXMijNuLzCxSmGEIYMSgpsA/ILg=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Thu, 02 Oct 2025 13:08:36 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=3600, must-revalidate"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-wINGBLm9Zu4Yx7xBvXMijNuLzCxSmGEIYMSgpsA/ILg="
+        }
+      ]
+    },
+    {
+      "Route": "uploads/5c5ec438-6231-4482-8351-058817bee1ac.7qmxxrtp84.jpg",
+      "AssetFile": "C:\\Users\\mosta\\source\\repos\\Wasfa\\Wasfaa\\wwwroot\\uploads\\5c5ec438-6231-4482-8351-058817bee1ac.jpg",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "42873"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/jpeg"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"sfEJOfPungLD7rmeBkuyib2DO/6hhxLPcB3YAw+L5FY=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Thu, 02 Oct 2025 13:44:18 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "7qmxxrtp84"
+        },
+        {
+          "Name": "label",
+          "Value": "uploads/5c5ec438-6231-4482-8351-058817bee1ac.jpg"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-sfEJOfPungLD7rmeBkuyib2DO/6hhxLPcB3YAw+L5FY="
+        }
+      ]
+    },
+    {
+      "Route": "uploads/5c5ec438-6231-4482-8351-058817bee1ac.jpg",
+      "AssetFile": "C:\\Users\\mosta\\source\\repos\\Wasfa\\Wasfaa\\wwwroot\\uploads\\5c5ec438-6231-4482-8351-058817bee1ac.jpg",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "42873"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/jpeg"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"sfEJOfPungLD7rmeBkuyib2DO/6hhxLPcB3YAw+L5FY=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Thu, 02 Oct 2025 13:44:18 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=3600, must-revalidate"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-sfEJOfPungLD7rmeBkuyib2DO/6hhxLPcB3YAw+L5FY="
+        }
+      ]
+    },
+    {
+      "Route": "uploads/e4585f67-f5d7-41f2-a003-6913d1f509fb.7qmxxrtp84.jpg",
+      "AssetFile": "C:\\Users\\mosta\\source\\repos\\Wasfa\\Wasfaa\\wwwroot\\uploads\\e4585f67-f5d7-41f2-a003-6913d1f509fb.jpg",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "42873"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/jpeg"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"sfEJOfPungLD7rmeBkuyib2DO/6hhxLPcB3YAw+L5FY=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Thu, 02 Oct 2025 13:42:37 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "7qmxxrtp84"
+        },
+        {
+          "Name": "label",
+          "Value": "uploads/e4585f67-f5d7-41f2-a003-6913d1f509fb.jpg"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-sfEJOfPungLD7rmeBkuyib2DO/6hhxLPcB3YAw+L5FY="
+        }
+      ]
+    },
+    {
+      "Route": "uploads/e4585f67-f5d7-41f2-a003-6913d1f509fb.jpg",
+      "AssetFile": "C:\\Users\\mosta\\source\\repos\\Wasfa\\Wasfaa\\wwwroot\\uploads\\e4585f67-f5d7-41f2-a003-6913d1f509fb.jpg",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "42873"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/jpeg"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"sfEJOfPungLD7rmeBkuyib2DO/6hhxLPcB3YAw+L5FY=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Thu, 02 Oct 2025 13:42:37 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=3600, must-revalidate"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-sfEJOfPungLD7rmeBkuyib2DO/6hhxLPcB3YAw+L5FY="
+        }
+      ]
+    }
+  ]
+}

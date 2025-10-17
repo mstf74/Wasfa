@@ -1,0 +1,6 @@
+@Wasfaa_HostAddress = http://localhost:5114
+
+GET {{Wasfaa_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
