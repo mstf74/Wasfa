@@ -9,6 +9,7 @@ using Infrastructure.Emails;
 using Infrastructure.EntityFrameWork;
 using Infrastructure.EntityFrameWork.Repositries;
 using Infrastructure.Identity;
+using Infrastructure.StripeBilling;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -28,6 +29,7 @@ namespace Infrastructure
             var solutionRoot = Directory
                 .GetParent(Directory.GetCurrentDirectory())!
                 .FullName;
+            // identity and Jwt
             var jwtsettings = configuration.GetSection("Jwt").Get<JwtSettings>();
             var emailSettings = configuration.GetSection("Email").Get<EmailSettings>();
             var templateRoot = Path.Combine(
@@ -70,6 +72,9 @@ namespace Infrastructure
                 {
                     options.TokenValidationParameters = tokenValidationParameter;
                 });
+            services.AddAuthorization();
+
+            // fleunt email 
             services
                 .AddFluentEmail(emailSettings.SenderEmail, emailSettings.SenderName)
                 .AddRazorRenderer(templateRoot)
@@ -84,14 +89,23 @@ namespace Infrastructure
                         EnableSsl = true,
                     }
                 );
-            services.AddAuthorization();
+
+            //Configurations
             services.Configure<JwtSettings>(configuration.GetSection("Jwt"));
             services.Configure<AppUrls>(configuration.GetSection("AppUrls"));
+            services.Configure<StripeSettings>(configuration.GetSection("Stripe"));
+
+            // Repositries and Services
             services.AddScoped(typeof(IGenericRepo<>), typeof(GenericRepo<>));
             services.AddScoped<IRecipeRepo, RecipeRepo>();
             services.AddScoped<IUserService, UserService>();
             services.AddScoped<IJwtService, JwtService>();
             services.AddScoped<IEmailService, EmailService>();
+            services.AddScoped<IStripeService, StripeService>();
+            // Stripe Services
+            services.AddScoped<Stripe.Checkout.SessionService>();
+            services.AddScoped<Stripe.BillingPortal.SessionService>();
+            services.AddScoped<Stripe.CustomerService>();
 
             return services;
         }

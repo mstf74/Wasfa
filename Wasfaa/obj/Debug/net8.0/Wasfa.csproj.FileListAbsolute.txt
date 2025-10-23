@@ -440,3 +440,8 @@ C:\Users\mosta\source\repos\Wasfa\Wasfaa\bin\Debug\net8.0\refs\WindowsBase.dll
 C:\Users\mosta\source\repos\Wasfa\Wasfaa\bin\Debug\net8.0\AutoMapper.dll
 C:\Users\mosta\source\repos\Wasfa\Wasfaa\bin\Debug\net8.0\AutoMapper.Extensions.Microsoft.DependencyInjection.dll
 C:\Users\mosta\source\repos\Wasfa\Wasfaa\bin\Debug\net8.0\Wasfa.staticwebassets.runtime.json
+C:\Users\mosta\source\repos\Wasfa\Wasfaa\obj\Debug\net8.0\Wasfa.sourcelink.json
+C:\Users\mosta\source\repos\Wasfa\Wasfaa\bin\Debug\net8.0\Newtonsoft.Json.dll
+C:\Users\mosta\source\repos\Wasfa\Wasfaa\bin\Debug\net8.0\Stripe.net.dll
+C:\Users\mosta\source\repos\Wasfa\Wasfaa\bin\Debug\net8.0\System.Configuration.ConfigurationManager.dll
+C:\Users\mosta\source\repos\Wasfa\Wasfaa\bin\Debug\net8.0\System.Security.Cryptography.ProtectedData.dll

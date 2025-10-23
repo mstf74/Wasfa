@@ -410,6 +410,18 @@
         }
       }
     },
+    "/api/Plans": {
+      "get": {
+        "tags": [
+          "Plans"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
     "/api/recipe": {
       "get": {
         "tags": [
@@ -513,6 +525,29 @@
         }
       }
     },
+    "/api/recipe/{id}": {
+      "get": {
+        "tags": [
+          "recipe"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
     "/api/recipe/Rate": {
       "post": {
         "tags": [
@@ -542,6 +577,51 @@
               "type": "string"
             }
           }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/subscription": {
+      "post": {
+        "tags": [
+          "subscription"
+        ],
+        "parameters": [
+          {
+            "name": "PriceId",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/subscription/BillingPortal": {
+      "get": {
+        "tags": [
+          "subscription"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/subscription/WebHook": {
+      "post": {
+        "tags": [
+          "subscription"
         ],
         "responses": {
           "200": {

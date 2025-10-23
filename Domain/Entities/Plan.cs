@@ -11,6 +11,7 @@ namespace Domain.Entities
         public string StripePriceId { get; set; }
         public decimal Amount { get; set; }
         public string Currency { get; set; }
+        public int TrialDays { get; set; }
         public Intervals Interval { get; set; }
         public bool IsActive { get; set; } = true;
         public virtual ICollection<Subscrption> Subscrptions { get; set; } = new List<Subscrption>();

@@ -7,12 +7,13 @@ namespace Application.Interfaces.Services
     {
         public Task<List<RecipeResponseDto>> GetAll();
         public Task<PaginatedList<RecipeResponseDto>> GetFiltered(RecipeFilterRequest filters);
+        public Task<OperationResult<RecipeFullDataDto>> GetById(int id);
         public Task<OperationResult<RecipeResponseDto>> Add(
             RecipeRequestDto recipeDto,
             string filepath
         );
-        public Task<OperationResult<RatingRequestDto>> Rate(
-            RatingRequestDto ratingData,
+        public Task<OperationResult<RatingDto>> Rate(
+            RatingDto ratingData,
             int userId
         );
     }

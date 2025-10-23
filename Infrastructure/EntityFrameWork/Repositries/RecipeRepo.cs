@@ -9,16 +9,17 @@ namespace Infrastructure.EntityFrameWork.Repositries
         public RecipeRepo(AppDbContext dbContext)
             : base(dbContext) { }
 
-        public Recipe GetRecipeFullData(int id)
+        public async Task<Recipe> GetRecipeFullData(int id)
         {
-            var recipe = _dbset
+            var recipe = await _dbset
                 .Include(r => r.comments)
+                    .ThenInclude(c => c.User)
                 .Include(r => r.ratings)
                 .Include(r => r.Ingerdients)
                     .ThenInclude(i => i.Ingredient)
-                .AsSingleQuery()
+                .AsSplitQuery()
                 .AsNoTracking()
-                .FirstOrDefault(r => r.Id == id);
+                .FirstOrDefaultAsync(r => r.Id == id);
             return recipe;
         }
     }

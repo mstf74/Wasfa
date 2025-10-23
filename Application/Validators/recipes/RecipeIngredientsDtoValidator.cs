@@ -12,7 +12,7 @@ namespace Application.Validators.recipes
         public RecipeIngredientsDtoValidator(IGenericRepo<Ingredient> repo)
         {
             _repo = repo;
-            RuleFor(r => r.quantity)
+            RuleFor(r => r.Quantity)
                 .NotEmpty()
                 .PrecisionScale(18, 2, true)
                 .InclusiveBetween(1, 2000);

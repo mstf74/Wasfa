@@ -5,7 +5,7 @@ using FluentValidation;
 
 namespace Application.Validators.recipes
 {
-    public class RatingRequestDtoValidator : AbstractValidator<RatingRequestDto>
+    public class RatingRequestDtoValidator : AbstractValidator<RatingDto>
     {
         private readonly IGenericRepo<Recipe> _recipeRepo;
         public RatingRequestDtoValidator(IGenericRepo<Recipe> recipeRepo)

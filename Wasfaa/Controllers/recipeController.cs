@@ -11,17 +11,16 @@ namespace Wasfa.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    [Authorize]
     public class recipeController : ControllerBase
     {
         private readonly IRecipeService _recipeService;
-
         private readonly IValidator<RecipeRequestDto> _recipeValidator;
-        private readonly IValidator<RatingRequestDto> _ratingValidator;
+        private readonly IValidator<RatingDto> _ratingValidator;
+
         public recipeController(
             IRecipeService recipeService,
             IValidator<RecipeRequestDto> recipeValidator,
-            IValidator<RatingRequestDto> ratingValidator
+            IValidator<RatingDto> ratingValidator
         )
         {
             _recipeService = recipeService;
@@ -45,7 +44,22 @@ namespace Wasfa.Controllers
             return Ok(recipes);
         }
 
+        [AllowAnonymous]
+        [HttpGet("{id}")]
+        public async Task<IActionResult> GetById(int id)
+        {
+            var result = await _recipeService.GetById(id);
+            if (!result.Success)
+            {
+                var validationErrors = CreateVaidationErrorDetails.Create("Recipe", result.Errors);
+                return BadRequest(validationErrors);
+            }
+            return Ok(result.Data);
+        }
+
         [HttpPost]
+        [Authorize(Roles ="Admin")]
+
         public async Task<IActionResult> Add([FromForm] FromData<string> recipe)
         {
             RecipeRequestDto reciopeDto;
@@ -85,7 +99,7 @@ namespace Wasfa.Controllers
 
         [HttpPost("Rate")]
         [Authorize]
-        public async Task<IActionResult> Rate([FromQuery] RatingRequestDto Rating)
+        public async Task<IActionResult> Rate([FromQuery] RatingDto Rating)
         {
             var validationResult = await _ratingValidator.ValidateAsync(Rating);
             if (!validationResult.IsValid)

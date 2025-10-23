@@ -15,14 +15,17 @@ namespace Infrastructure.Identity
     public class JwtService : IJwtService
     {
         private readonly IGenericRepo<RefreshToken> _refrrshTokenRepo;
+        IGenericRepo<ApplicationUser> _userRepo;
         private readonly JwtSettings _jwtSettings;
 
         public JwtService(
             IGenericRepo<RefreshToken> refreshTokenRepo,
+            IGenericRepo<ApplicationUser> userRepo,
             IOptions<JwtSettings> jwtSettings
         )
         {
             _refrrshTokenRepo = refreshTokenRepo;
+            _userRepo = userRepo;
             _jwtSettings = jwtSettings.Value;
         }
 
@@ -37,6 +40,7 @@ namespace Infrastructure.Identity
                 new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()),
                 new Claim(JwtRegisteredClaimNames.Email, userData.email),
                 new Claim(JwtRegisteredClaimNames.Name, userData.UserName),
+                new Claim("StripeCostumerId", userData.StripeCostumerId ?? ""),
                 new Claim(ClaimTypes.Role, userData.role.ToString()),
             };
             var token = new JwtSecurityToken(
@@ -113,13 +117,11 @@ namespace Infrastructure.Identity
                 .Claims.FirstOrDefault(c => c.Type == JwtRegisteredClaimNames.Sub)
                 .Value;
             int.TryParse(userSub, out int userId);
-            var userEmail = jwtToken
-                .Claims.FirstOrDefault(c => c.Type == JwtRegisteredClaimNames.Email)
-                .Value;
-            var userName = jwtToken
-                .Claims.FirstOrDefault(c => c.Type == JwtRegisteredClaimNames.Name)
-                .Value;
-            var userRole = jwtToken.Claims.FirstOrDefault(c => c.Type == ClaimTypes.Role).Value;
+            var user = await  _userRepo.GetByIdAsync(userId);
+            var userEmail = user.Email;
+            var userName = user.UserName;
+            var StripeCostumerId = user.StripeUserId;
+            var userRole = user.Role.ToString();
             if (userSub is null || userEmail is null || userRole is null)
                 return OperationResult<TokenDto>.FailureResult(new[] { "invalid User Data" });
             refreshToken.Used = true;
@@ -131,6 +133,7 @@ namespace Infrastructure.Identity
                     UserName = userName,
                     role = userRole,
                     UserId = userId,
+                    StripeCostumerId = StripeCostumerId,
                 }
             );
             return OperationResult<TokenDto>.SuccessResult(newToken.Data);

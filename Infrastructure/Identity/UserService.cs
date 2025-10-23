@@ -20,6 +20,7 @@ namespace Infrastructure.Identity
             _userManager = userManager;
             _emailService = emailService;
         }
+
         public async Task<UserResponseDto> GetById(int id)
         {
             var user = await _userManager.FindByIdAsync(id.ToString());
@@ -30,10 +31,18 @@ namespace Infrastructure.Identity
                 email = user.Email,
                 phoneNumber = user.PhoneNumber,
                 userName = user.UserName,
-                RegisterationDate = user.RegisterdAt
+                RegisterationDate = user.RegisterdAt,
             };
         }
 
+        public async Task<int> GetIdByStripeCustomerID(string CustomerID)
+        {
+            var user = await _userManager.Users
+                .Where(u => u.StripeUserId == CustomerID)
+                .Select(u => u.Id)
+                .FirstOrDefaultAsync();
+            return user;
+        }
         public async Task<OperationResult<RegistrationDto>> Register(RegistrationDto user)
         {
             if (user is null)
@@ -81,6 +90,7 @@ namespace Infrastructure.Identity
                 UserName = user.UserName,
                 role = user.Role.ToString(),
                 UserId = user.Id,
+                StripeCostumerId = user.StripeUserId,
             };
             return OperationResult<LoginResultDto>.SuccessResult(loginResult);
         }
@@ -112,6 +122,20 @@ namespace Infrastructure.Identity
                 );
 
             return OperationResult<UpdateUserRequestDto>.SuccessResult(userDto);
+        }
+
+        public async Task<OperationResult<string>> AddStripeUserId(string stripeUserId, int? userId)
+        {
+            var user = await _userManager.FindByIdAsync(userId.Value.ToString());
+            if (user is null)
+                return OperationResult<string>.FailureResult(new[] { "user does not exist" });
+            user.StripeUserId = stripeUserId;
+            var result = await _userManager.UpdateAsync(user);
+            if (!result.Succeeded)
+                return OperationResult<string>.FailureResult(
+                    result.Errors.Select(e => e.Description).ToArray()
+                );
+            return OperationResult<string>.SuccessResult(stripeUserId);
         }
 
         public async Task SendResetPasswordMail(string UserMail)

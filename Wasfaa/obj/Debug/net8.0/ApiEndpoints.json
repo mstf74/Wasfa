@@ -264,6 +264,16 @@
     "ReturnTypes": []
   },
   {
+    "ContainingType": "Wasfa.Controllers.PlansController",
+    "Method": "GetAll",
+    "RelativePath": "api/Plans",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
     "ContainingType": "Wasfa.Controllers.recipeController",
     "Method": "GetAll",
     "RelativePath": "api/recipe",
@@ -290,6 +300,22 @@
         "Name": "file",
         "Type": "Microsoft.AspNetCore.Http.IFormFile",
         "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Wasfa.Controllers.recipeController",
+    "Method": "GetById",
+    "RelativePath": "api/recipe/{id}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
       }
     ],
     "ReturnTypes": []
@@ -354,6 +380,42 @@
         "IsRequired": false
       }
     ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Wasfa.Controllers.subscriptionController",
+    "Method": "Subscribe",
+    "RelativePath": "api/subscription",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "PriceId",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Wasfa.Controllers.subscriptionController",
+    "Method": "BillingPortal",
+    "RelativePath": "api/subscription/BillingPortal",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Wasfa.Controllers.subscriptionController",
+    "Method": "WebHook",
+    "RelativePath": "api/subscription/WebHook",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
     "ReturnTypes": []
   }
 ]

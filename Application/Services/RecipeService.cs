@@ -1,4 +1,6 @@
-﻿using Application.Dtos.Recipe;
+﻿using Application.Dtos.Comment;
+using Application.Dtos.Ingredient;
+using Application.Dtos.Recipe;
 using Application.Helpers;
 using Application.Interfaces.Repositries;
 using Application.Interfaces.Services;
@@ -57,6 +59,24 @@ namespace Application.Services
             return recipesResponse;
         }
 
+        public async Task<OperationResult<RecipeFullDataDto>> GetById(int id)
+        {
+            var recipe = await _recipeRepo.GetRecipeFullData(id);
+            if(recipe is null)
+                return OperationResult<RecipeFullDataDto>.FailureResult(new[] {"no recipe found"});
+            var mappedRecipe = new RecipeFullDataDto()
+            {
+                Id = recipe.Id,
+                Name = recipe.Name,
+                Description = recipe.Description,
+                CookTime = recipe.CookTime,
+                Image = recipe.image,
+                Ingredients = _mapper.Map<List<RecipeIngredientDto>>(recipe.Ingerdients),
+                Ratings = _mapper.Map<List<RatingDto>>(recipe.ratings),
+                Comments = _mapper.Map<List<CommentResponseDto>>(recipe.comments)
+            };
+            return OperationResult<RecipeFullDataDto>.SuccessResult(mappedRecipe);
+        }
         public async Task<OperationResult<RecipeResponseDto>> Add(
             RecipeRequestDto recipeDto,
             string filepath
@@ -74,8 +94,8 @@ namespace Application.Services
             return OperationResult<RecipeResponseDto>.SuccessResult();
         }
 
-        public async Task<OperationResult<RatingRequestDto>> Rate(
-            RatingRequestDto ratingData,
+        public async Task<OperationResult<RatingDto>> Rate(
+            RatingDto ratingData,
             int userId
         )
         {
@@ -90,20 +110,20 @@ namespace Application.Services
             rating.UserId = userId;
             var result = await _ratingRepo.AddAsync(rating);
             if (!result)
-                return OperationResult<RatingRequestDto>.FailureResult(new[] { " failed to add" });
-            return OperationResult<RatingRequestDto>.SuccessResult();
+                return OperationResult<RatingDto>.FailureResult(new[] { " failed to add" });
+            return OperationResult<RatingDto>.SuccessResult();
         }
 
-        private async Task<OperationResult<RatingRequestDto>> UpdateRating(Rating existedRating, RatingRequestDto ratingData)
+        private async Task<OperationResult<RatingDto>> UpdateRating(Rating existedRating, RatingDto ratingData)
         {
             existedRating.Comment = ratingData.Comment;
             existedRating.Rate = ratingData.Rate;
             var result = await _ratingRepo.UpdateAsync(existedRating);
             if (!result)
-                return OperationResult<RatingRequestDto>.FailureResult(
+                return OperationResult<RatingDto>.FailureResult(
                     new[] { " failed to update" }
                 );
-            return OperationResult<RatingRequestDto>.SuccessResult();
+            return OperationResult<RatingDto>.SuccessResult();
         }
 
         private async Task<IQueryable<Recipe>> FilterByRate(CookRate cookRate = default)

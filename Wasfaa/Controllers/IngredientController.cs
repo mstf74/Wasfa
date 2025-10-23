@@ -1,4 +1,6 @@
 ﻿using Application.Interfaces.Services;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Wasfa.Helpers;
 
@@ -6,6 +8,7 @@ namespace Wasfa.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+    [Authorize(Roles = "Admin")]
     public class IngredientController : ControllerBase
     {
         private readonly IIngredientService _ingredientService;
@@ -16,6 +19,7 @@ namespace Wasfa.Controllers
         }
 
         [HttpGet]
+        [AllowAnonymous]
         public async Task<IActionResult> GetAll()
         {
             var ingredients = await _ingredientService.GetAll();

@@ -1,10 +1,11 @@
 ﻿using Application.Helpers;
 using Application.Interfaces.Repositries;
+using Application.Interfaces.Services;
 using Domain.Entities;
 
 namespace Application.Services
 {
-    public class PlanService
+    public class PlanService:IPlanService
     {
         private readonly IGenericRepo<Plan> _repo;
 
@@ -23,13 +24,15 @@ namespace Application.Services
 
         public async Task<List<Plan>> GetAll()
         {
-            var plans = await _repo.GetAllAsync();
+            var plans = await _repo.GetFilterAsync(filter: p => p.IsActive == true);
             return plans.ToList();
         }
 
-        //public async Task<bool> Delete()
-        //{
-
-        //}
+        public async Task<int> GetIdByPriceId(string priceId)
+        {
+            var plan = await _repo.GetFilterAsync(filter: p => p.StripePriceId == priceId);
+            var planId = plan.FirstOrDefault()?.Id ?? 0;
+            return planId;
+        }
     }
 }
